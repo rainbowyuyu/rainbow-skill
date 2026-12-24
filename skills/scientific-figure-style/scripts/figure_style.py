@@ -66,6 +66,8 @@ def export_figure(fig, stem, width_mm=180, height_mm=120, dpi=300):
     if any(p.exists() for p in paths):
         raise FileExistsError("Choose a fresh figure stem to preserve existing exports")
     fig.set_size_inches(width_mm / 25.4, height_mm / 25.4)
-    for path in paths:
-        fig.savefig(path, dpi=dpi, bbox_inches=None, facecolor=fig.get_facecolor())
+    # savefig interprets bbox_inches=None as "use the current rc setting".
+    with mpl.rc_context({"savefig.bbox": None}):
+        for path in paths:
+            fig.savefig(path, dpi=dpi, facecolor=fig.get_facecolor())
     return paths

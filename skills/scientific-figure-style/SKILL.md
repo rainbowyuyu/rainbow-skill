@@ -34,6 +34,8 @@ description: 为科研图表选择配色、统一多面板样式、改进论文�
 
 具体图型、城市风场和世界模型应用、统计表达及导出检查见 [references/plot-guide.md](references/plot-guide.md)。
 
+装置与结果并排时，等距视图可以说明传感器的朝向、支点或抽取样本的位置，图注标明「装置示意」。旁边的响应曲线用实际的时间、数值和单位绘制。若让指针与曲线同时变化，用同一组角度和时间驱动两者。罗盘样片可借用「固定刻度、转动指针」的画法，报告阻尼比须另有测量或模型依据。[等距取帧与示意边界](../rainbow-motion-library/references/fun-isometric.md)
+
 ## 实现资源
 
 - Python：`scripts/figure_style.py` 提供局部 `style_context`、固定分类映射、显式范围发散色带和精确物理尺寸导出。需要 matplotlib；导入时不修改全局 rcParams。

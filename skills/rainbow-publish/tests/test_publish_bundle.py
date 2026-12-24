@@ -126,6 +126,47 @@ class BundleTests(unittest.TestCase):
         with self.assertRaises(mod.BundleError):
             mod.prepare(self.root, manifest="publish-manifest.json")
 
+    def test_chapter_handoff_is_bound_to_reviewed_video(self):
+        video = self.root / "video.mp4"
+        chapters = {
+            "video_version": "v03",
+            "video_sha256": mod.fingerprint(video)["sha256"],
+            "description_navigation": [{"title": "机制", "start_seconds": 18}],
+            "player_chapters": [{"title": "开场", "start_seconds": 0}],
+        }
+        self.config(platforms={"bilibili": {"chapters": chapters}})
+        probe = {"status": "metadata_read", "data": {"format": {"duration": "30.0"}}}
+        with patch.object(mod, "probe_video", return_value=probe):
+            first = mod.prepare(self.root)
+            self.assertEqual(first["platforms"]["bilibili"]["fields"]["chapters"], chapters)
+            self.assertEqual(mod.verify(first["bundle_path"], "bilibili")["status"], "verified")
+
+            video.write_bytes(b"x" * video.stat().st_size)
+            second = mod.prepare(self.root)
+            result = mod.verify(second["bundle_path"], "bilibili")
+            self.assertEqual(result["status"], "needs_input")
+            self.assertTrue(any("Chapter video fingerprint differs" in err for err in result["errors"]))
+            self.assertEqual(mod.verify(second["bundle_path"], "wechat")["status"], "verified")
+
+    def test_chapter_times_are_checked_per_type(self):
+        chapters = {
+            "video_version": "v03",
+            "description_navigation": [{"title": "机制", "start_seconds": 18}],
+            "player_chapters": [{"title": "开场", "start_seconds": 0},
+                                {"title": "机制", "start_seconds": 18}],
+        }
+        video = {"media": {"data": {"format": {"duration": "30"}}}}
+        self.assertEqual(list(mod.chapter_errors(chapters, video)), [])
+        self.assertTrue(list(mod.chapter_errors({"video_version": "v03"}, video)))
+        self.assertEqual(list(mod.chapter_errors(None, video)), [])
+        self.assertEqual(list(mod.chapter_errors({"video_version": "v01", "items": ["00:00 Intro"]}, video)), [])
+        for start in (-1, 0, 30, True):
+            with self.subTest(start=start):
+                chapters["player_chapters"][1]["start_seconds"] = start
+                errors = list(mod.chapter_errors(chapters, video))
+                self.assertEqual(len(errors), 1)
+                self.assertIn("player_chapters entry 2", errors[0])
+
     def test_verify_detects_asset_and_copy_changes(self):
         (self.root / "文案.md").write_text("说明正文", encoding="utf-8")
         self.config(copy="文案.md")

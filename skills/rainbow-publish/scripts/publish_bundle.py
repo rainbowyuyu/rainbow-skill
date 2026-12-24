@@ -174,6 +174,43 @@ def normalize_fields(data, where):
     return result
 
 
+def chapter_errors(chapters, video):
+    """Check typed chapter handoffs against the platform's selected cut."""
+    if not isinstance(chapters, dict):
+        return
+    kinds = [kind for kind in ("description_navigation", "player_chapters") if kind in chapters]
+    if not kinds:
+        if chapters and chapters.keys() <= {"video_version", "video_sha256"}:
+            yield "Choose description_navigation or player_chapters for the chapter handoff"
+        return
+    if not isinstance(chapters.get("video_version"), str) or not chapters["video_version"].strip():
+        yield "Missing chapter video_version"
+    if not isinstance(video, dict):
+        video = {}
+    if "video_sha256" in chapters and video.get("sha256") and str(chapters["video_sha256"]).lower() != video["sha256"]:
+        yield "Chapter video fingerprint differs. Recheck every start against the selected cut."
+    media = video.get("media", {}).get("data", {})
+    try:
+        duration = float(media.get("format", {}).get("duration"))
+    except (TypeError, ValueError):
+        duration = float("inf")  # The editor checks the ending against the video when probing is unavailable.
+    for kind in kinds:
+        rows = chapters[kind]
+        if not isinstance(rows, list) or not rows:
+            yield f"{kind}: supply ordered chapter entries, or omit this type"
+            continue
+        previous = -1
+        for number, row in enumerate(rows, 1):
+            if not isinstance(row, dict) or not isinstance(row.get("title"), str) or not row["title"].strip():
+                yield f"{kind} entry {number}: missing chapter title"
+                break
+            start = row.get("start_seconds")
+            if type(start) not in (int, float) or not (0 <= start < duration and previous < start):
+                yield f"{kind} entry {number}: start_seconds must increase and fall within the video"
+                break
+            previous = start
+
+
 def prepare(folder, manifest=None, output=None):
     root = Path(folder).resolve(strict=True)
     if not root.is_dir():
@@ -256,6 +293,8 @@ def prepare(folder, manifest=None, output=None):
                  if k not in {"video", "cover", "copy", "body", "enabled", "schema_version"}}}
         item["copy_sources"] = [str(platform_files[0])] if len(platform_files) == 1 else []
         item["video"] = asset(fields.get("video"), "video", platform)
+        for detail in chapter_errors(fields.get("chapters"), item["video"]):
+            issue(platform, "invalid_chapters", detail)
         item["cover"] = asset(fields.get("cover"), "cover", platform)
         copy_path = fields.get("copy")
         if copy_path is None:
@@ -347,6 +386,10 @@ def verify(bundle_path, platform=None):
             if not isinstance(item.get("fields", {}).get(field), str) or not item["fields"][field].strip():
                 errors.append(f"{owner}: missing {field}")
         check(item.get("video"), "video", owner)
+        for detail in chapter_errors(item.get("fields", {}).get("chapters"), item.get("video")):
+            message = f"{owner}: unresolved invalid_chapters: {detail}"
+            if message not in errors:
+                errors.append(message)
         check(item.get("cover"), "cover", owner)
         for copy_path in item.get("copy_sources", []):
             check(copy_sources.get(copy_path), "copy", owner)

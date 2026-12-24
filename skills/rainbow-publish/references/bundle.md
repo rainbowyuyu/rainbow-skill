@@ -23,6 +23,22 @@ python -X utf8 'C:/Users/USER/.codex/skills/rainbow-publish/scripts/publish_bund
 
 helper 不做语义改写、联网解析或远端发布。扫描发现多个封面不是要求用户重做封面：Codex 阅读文件名、尺寸并查看图片后选择现有适配图。涉及旧项目格式时先读 platforms.md 的“本项目历史材料的读取”。
 
+## 章节交接
+
+交付含章节时，在 `publish.json` 的 `platforms.<平台>.chapters` 中写明成片版本。用 `description_navigation` 表示简介时间导航，`player_chapters` 表示播放器原生章节。只列本次交付的类型，每个数组按播放顺序排列，起点从片头算起，单位为秒。没有章节的平台省略 `chapters`。
+
+```json
+{
+  "video_version": "v03",
+  "description_navigation": [{"title": "开场", "start_seconds": 0}, {"title": "机制", "start_seconds": 18}],
+  "player_chapters": [{"title": "开场", "start_seconds": 0}, {"title": "机制", "start_seconds": 18}]
+}
+```
+
+对完时间就把该成片的 SHA256 一并写入 `chapters.video_sha256`，可复用本次已核对视频的素材指纹。重新准备发布包时会比对这个值，旧章表与新片不匹配会提示逐章重对。手头只有版本号时，用对应成片逐章核对后再补指纹。同名、等长的重剪也需这样处理。
+
+发布时回读最终简介里的时间和章名，再按实际交付范围核对保存后的原生章节列表。在执行回执中分别记录各类型的结果和页面依据。只有简介写了「00:18 机制」时，只能确认简介导航完成。原生章节已交付但页面尚未保存或无法回读时，该项记为待核验。
+
 ## 可选清单
 
 用户已有明确配置时可在发布文件夹放 `publish.json`；否则 Codex 可以将解析结果写在本次 run 下的 `resolved.json`，再以 `--manifest` 传入。所有素材路径相对用户提供的发布文件夹，必须位于该目录内；清单自己位于 run 子目录也不改变素材路径的基准。

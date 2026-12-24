@@ -81,4 +81,6 @@
 
 制作阶段记录 `deployment_verified / synthesis_checked / pronunciation_checked / subjectiveListeningChecked / final_mix_listened` 等独立状态。未查用 null 或 not-checked，明确范围与文件 SHA。先干声，再声音与动作，再加入原音乐，最后检查最终编码及字幕。连续播放所有关键过渡，并看听前后至少一句；静帧与波形不能证明语言自然。听审条件缺失就保留待验，交付设计不应伪装成新音轨完成。
 
+只有当左右声道的位置承担叙事信息时，才在最终听审中把该镜头的立体声折成单声道（左、右各取 50% 相加），连同画面原速回放一次。例如，听到撞击时，能否凭球的接触点和回弹方向指出它撞了哪面墙？能从动作答对才通过。若只能靠声像猜，调整撞点的构图或停留时间，再用同一段复查。普通氛围音沿用常规听审。
+
 全片本人声音项目另检查 `all_speech_provenance_checked / single_personal_reference / foreign_speech_sources / background_vocals_checked`。新闻片、引用片、转场素材和音乐/SFX 都列入可闻语音清单；`foreign_speech_sources` 必须为空，或有本轮明确例外授权。保持同一基础音域、口音和近讲距离，情绪改变只服务句意，不在章间切换成播音员、耳语者或另一角色。此来源门槛不能代替 `voiceIdentityChecked` 的实际听审。
