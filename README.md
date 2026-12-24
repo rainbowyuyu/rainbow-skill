@@ -118,6 +118,15 @@ rainbow-skill/
 
 导演技能的组织与审美适配参考了 [花叔的 huashu-design](https://github.com/alchaincyf/huashu-design)。技能库同时记录了 motion、Manim、Lemo Opuscar、声音选材及其他创作者的学习来源；具体归属见各目录和 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
+## rainbow鱼 研究与开源生态
+
+`rainbow-skill` 是 **rainbow鱼** 个人研究与工程体系中的开源技能底座，与以下方向协同演进：
+
+- **海洋世界模型与扩散物理**：[OceanForge (`oceanforge.org`)](https://oceanforge.org/) × PhysCast（通用扩散物理引擎，私有）
+- **可计算构件与工程智能体**：OmniForge · 万象工坊（私有） × [Wiscomper · 智算视界 (`wiscomper.com`)](https://www.wiscomper.com/)（开源：[Wisdom_Computing_Perspective](https://github.com/rainbowyuyu/Wisdom_Computing_Perspective)） × [The AI Engineer](https://github.com/rainbowyuyu/ai_engineer)
+- **计算世界与科学表达**：TENET / Neural Acupoints（研究中，私有） · [Manim Extend Rainbow](https://github.com/rainbowyuyu/manim_extend_rainbow) · [B站科学影像](https://space.bilibili.com/343585138)
+- **个人动态主页与合作联系**：[rainbowyuyu.github.io/rainbowyuyu](https://rainbowyuyu.github.io/rainbowyuyu/) · 邮箱 `rainbowyu619@163.com` · 欢迎提 Issue / PR 交流合作。
+
 **本仓库没有用一份 MIT 许可覆盖全部内容。** 第三方代码、字体与素材保留各自条款；没有明确许可的条目不因出现在目录里而获得新的分发授权。公开版做过路径模板化和资源裁剪，相关说明位于各技能的 `PUBLIC-NOTES.md`。
 
 <p align="center">rainbow鱼 · 从具体的问题出发。</p>
