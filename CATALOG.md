@@ -349,3 +349,15 @@
 |openai-primary-runtime / spreadsheets|26.1026.10807|excel-live-control|
 |openai-primary-runtime / spreadsheets|26.1026.10807|Spreadsheets|
 |openai-primary-runtime / template-creator|26.1026.10807|template-creator|
+
+## 2026-11-15 定向增补
+
+工作日期11月13–14日；仅比较选定技能的Codex/.agents/Claude实际入口并按真实来源去重，未重做全量环境盘点。现有183项中34项收录源码，149项仅索引；环境与插件统计仍为11月2日快照。
+
+|技能|范围|内容|
+|---|---|---|
+|[rainbow-knowledge-distill](skills/rainbow-knowledge-distill/SKILL.md)|源码|将讲座、会议录音、PPT照片和论文蒸馏为可追溯、分层可检索的知识库，并提出可证伪的跨项目迁移方案。适用于逐讲者整理、保留时间戳、提炼机制与实验设计；不自动训练模型或发布原始资料。|
+|[rainbow-motion-library](skills/rainbow-motion-library/SKILL.md)|源码|按观看目的检索与改编运镜、文字、装配和可视化样本。从定版影片选镜，在同一时刻比较一个变化，再换主体试拍，决定归档或沿用已有案例。|
+|[rainbow-camera-presets](skills/rainbow-camera-presets/SKILL.md)|源码|为产品、机械板件、装配和结构演示选择并适配连续运镜。提供产品小样发展出的透视拉伸、双侧转角、贴面巡航、俯冲特写、低机位与阵列视差预设；用于要求复用此前运镜、做镜头小样或改善三维镜头连续性的任务。|
+
+另补导演的受控分镜实验、样本检索入口与Qwen声音档案的通用方法；个人参考、音轨、私有知识库和演示片不发布。

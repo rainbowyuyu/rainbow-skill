@@ -50,3 +50,9 @@
 ## 方法参考
 
 导演入口的职责分工、任务路由和渐进披露写法参考 [huashu-design](https://github.com/alchaincyf/huashu-design)。导演本身继续保留自己的故事、音乐、声音和真实交付约束；引用一种方法不代表官方背书或作者合作。
+
+- [rainbow-knowledge-distill](skills/rainbow-knowledge-distill/SKILL.md)：个人工作流公开整理；未新增统一开源许可，不含私人材料。
+
+- [rainbow-motion-library](skills/rainbow-motion-library/SKILL.md)：个人工作流公开整理；未新增统一开源许可，不含私人材料。
+
+- [rainbow-camera-presets](skills/rainbow-camera-presets/SKILL.md)：产品相机适配；上游 simcraft 固定提交和 MIT 署名见包内 provenance.md 与 LICENSE。

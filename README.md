@@ -24,6 +24,8 @@
 |让本人配音自然地融入画面|[Qwen 配音](skills/rainbow-qwen-narration/SKILL.md)|完整语义合成、听审和实际音长校时的工作流|
 |为动作配置合适声音|[Suno 音效编排](skills/rainbow-suno-sound-effects/SKILL.md)|声音事件、素材归档与围绕旁白的混音方法|
 |做科研图表与演示|[科研图形](skills/scientific-figure-style/SKILL.md) · [演示制作](skills/advanced-presentation/SKILL.md)|可追溯数据、清楚层级与可编辑交付|
+|整理有来源的讲座知识|[知识蒸馏](skills/rainbow-knowledge-distill/SKILL.md)|原始证据、解释和可证伪研究提案分层|
+|复用连续运镜与动作样本|[相机预设](skills/rainbow-camera-presets/SKILL.md) · [样本库工作流](skills/rainbow-motion-library/SKILL.md)|六种纯函数相机与宿主样本库的方法|
 |准备封面和发布文案|[视频封面](skills/rainbow-video-cover/SKILL.md) · [发布文案](skills/rainbow-science-promo-copy/SKILL.md)|与正片内容一致的传播入口|
 
 ## 这版导演技能怎样工作
@@ -80,12 +82,12 @@ python scripts/install.py --skill rainbow-video-director
 
 ## 全部技能怎样整理
 
-本次快照：**2026-11-02**。
+基础环境快照：**2026-11-02**。2026-11-15按11月13–14日已完成交接定向增补知识蒸馏、动效样本工作流和相机预设；不是重新遍历全部环境。个人素材、声音档案及私有研究均未收录。
 
 |层次|数量|内容|
 |---|---:|---|
-|公开源码包|31|个人工作流与有明确可分发许可证的第三方技能|
-|本机技能总目录|180|259 个环境入口按真实路径和内容归并；包含上面的源码包|
+|公开源码包|34|个人工作流与有明确可分发许可证的第三方技能|
+|技能目录条目|183|原快照180组加3项定向增补；259个环境入口仍为11月2日历史统计|
 |仅保留目录记录|149|系统随附或尚未核实完整分发许可的技能，保留来源线索|
 |插件技能索引|121|按提供方、插件与版本记录，交由原插件安装更新|
 

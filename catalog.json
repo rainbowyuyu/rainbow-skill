@@ -3,8 +3,8 @@
   "snapshot_date": "2026-11-02",
   "counts": {
     "environment_entries": 259,
-    "unique_content_groups": 180,
-    "bundled": 31,
+    "unique_content_groups": 183,
+    "bundled": 34,
     "catalog_only": 149,
     "plugin_entries": 121
   },
@@ -576,7 +576,7 @@
     {
       "id": "rainbow-qwen-narration",
       "name": "rainbow-qwen-narration",
-      "description": "使用用户已有的本地 Qwen3-TTS-0.6B Base 和原本人参考制作自然中文配音；按完整语义段生成、核对读音和句尾，并由真实音长安排字幕与画面。用于用户的新视频配音、Qwen重录及声音流程核对。",
+      "description": "使用用户已有的本地 Qwen3-TTS-0.6B Base 和用户已认可的本人声音档案制作自然中文配音；按完整语义段生成、核对读音和句尾，并由真实音长安排字幕与画面。用于用户的新视频配音、Qwen重录及声音流程核对。",
       "category": "audio",
       "environments": [
         "codex"
@@ -588,7 +588,7 @@
       "path": "skills/rainbow-qwen-narration/SKILL.md",
       "source_verification": "local metadata and prior installed provenance; unknown when empty",
       "files": 2,
-      "bytes": 2715
+      "bytes": 3657
     },
     {
       "id": "rainbow-science-promo-copy",
@@ -677,8 +677,8 @@
       "sources": [],
       "path": "skills/rainbow-video-director/SKILL.md",
       "source_verification": "local metadata and prior installed provenance; unknown when empty",
-      "files": 37,
-      "bytes": 237953
+      "files": 38,
+      "bytes": 245473
     },
     {
       "id": "research-implement-feature",
@@ -2974,6 +2974,66 @@
       "sources": [],
       "path": "catalog/visual-qa-testing--cursor.md",
       "source_verification": "local metadata and prior installed provenance; unknown when empty"
+    },
+    {
+      "id": "rainbow-camera-presets",
+      "name": "rainbow-camera-presets",
+      "description": "为产品、机械板件、装配和结构演示选择并适配连续运镜。提供产品小样发展出的透视拉伸、双侧转角、贴面巡航、俯冲特写、低机位与阵列视差预设；用于要求复用此前运镜、做镜头小样或改善三维镜头连续性的任务。",
+      "category": "video-design",
+      "environments": [
+        "codex"
+      ],
+      "status": "bundled",
+      "origin": "personal-workflow",
+      "licenses": [
+        {
+          "file": "LICENSE",
+          "detected": "MIT"
+        }
+      ],
+      "sources": [
+        "https://github.com/dotslashsimran/simcraft/tree/58224d131814572224537fb516b8c5d33dd5fa67/skills/video/perspective-illusion"
+      ],
+      "path": "skills/rainbow-camera-presets/SKILL.md",
+      "source_verification": "Selected local files and ready handoffs reviewed; partial update on 2026-11-15, not an exhaustive environment inventory",
+      "files": 7,
+      "bytes": 14330
+    },
+    {
+      "id": "rainbow-knowledge-distill",
+      "name": "rainbow-knowledge-distill",
+      "description": "将讲座、会议录音、PPT照片和论文蒸馏为可追溯、分层可检索的知识库，并提出可证伪的跨项目迁移方案。适用于逐讲者整理、保留时间戳、提炼机制与实验设计；不自动训练模型或发布原始资料。",
+      "category": "research",
+      "environments": [
+        "codex",
+        "agents",
+        "claude"
+      ],
+      "status": "bundled",
+      "origin": "personal-workflow",
+      "licenses": [],
+      "sources": [],
+      "path": "skills/rainbow-knowledge-distill/SKILL.md",
+      "source_verification": "Selected local files and ready handoffs reviewed; partial update on 2026-11-15, not an exhaustive environment inventory",
+      "files": 7,
+      "bytes": 16101
+    },
+    {
+      "id": "rainbow-motion-library",
+      "name": "rainbow-motion-library",
+      "description": "按观看目的检索与改编运镜、文字、装配和可视化样本。从定版影片选镜，在同一时刻比较一个变化，再换主体试拍，决定归档或沿用已有案例。",
+      "category": "video-design",
+      "environments": [
+        "codex"
+      ],
+      "status": "bundled",
+      "origin": "personal-workflow",
+      "licenses": [],
+      "sources": [],
+      "path": "skills/rainbow-motion-library/SKILL.md",
+      "source_verification": "Public workflow and film-study guide reviewed on 2026-11-22.",
+      "files": 3,
+      "bytes": 5513
     }
   ],
   "plugins": [
@@ -4067,6 +4127,25 @@
       "name": "template-creator",
       "description": "Create or update a reusable personal Codex artifact-template skill. Use when the user invokes $template-creator or asks in natural language to create a reusable template from a reference document, presentation, spreadsheet, Google Docs, Slides, or Sheets link, ImageGen or Product Design image, email, Slack message, or Site project, or explicitly asks to edit or update a passed artifact-template skill. Do not use for one-off creation from an existing template.",
       "upstream_urls": []
+    }
+  ],
+  "incremental_updates": [
+    {
+      "published_curation_date": "2026-11-15",
+      "work_dates": [
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "added": [
+        "rainbow-knowledge-distill",
+        "rainbow-motion-library",
+        "rainbow-camera-presets"
+      ],
+      "updated": [
+        "rainbow-qwen-narration",
+        "rainbow-video-director"
+      ],
+      "scope": "Selected local sources only; environment_entries and plugin inventory remain the 2026-11-02 snapshot."
     }
   ]
 }
